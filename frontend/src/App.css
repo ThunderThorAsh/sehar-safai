@@ -1,18 +1,30 @@
-.App {
-  text-align: center;
-}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+nav{
+  background: red;
   color: white;
 }
+.nav-link {
+  color: yellowgreen;
+  text-decoration: none;
+  font-weight: bold;
+}
+.nav-link:hover {
+  color: white; 
+}
+.dm-serif-text-regular {
+  font-family: "DM Serif Text", serif;
+  font-weight: 400;
+  font-style: normal;
+}
 
-.App-link {
-  color:grey;
+.dm-serif-text-regular-italic {
+  font-family: "DM Serif Text", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.desc{
+  font-family: "DM Serif Text", serif;
+  font-weight: 900;
+  font-style: bold;
 }

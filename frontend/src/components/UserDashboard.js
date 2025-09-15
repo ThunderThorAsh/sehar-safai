@@ -37,6 +37,7 @@ const UserDashboard = ({ username }) => {
         <Table>
           <TableHead>
             <TableRow>
+              <TableCell>Issue Type</TableCell>
               <TableCell>Description</TableCell>
               <TableCell>Location</TableCell>
               <TableCell>Photo</TableCell>
@@ -46,6 +47,7 @@ const UserDashboard = ({ username }) => {
           <TableBody>
             {reports.map((report) => (
               <TableRow key={report._id}>
+                <TableCell>{report.issueType}</TableCell>
                 <TableCell>{report.description}</TableCell>
                 <TableCell>{report.latitude}, {report.longitude}</TableCell>
                 <TableCell>

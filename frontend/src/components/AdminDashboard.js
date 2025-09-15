@@ -59,7 +59,9 @@ const AdminDashboard = () => {
           {reports.map((report) => (
             <Marker key={report._id} position={[report.latitude, report.longitude]}>
               <Popup>
-                <strong>Issue:</strong> {report.description}
+                <strong>Issue:</strong> {report.issueType}
+                <br />
+                <strong>Description:</strong> {report.description}
                 {report.photo && <img src={`http://localhost:5000/uploads/${report.photo}`} alt="Report" style={{ width: '100px', height: 'auto', marginTop: '5px' }} />}
               </Popup>
             </Marker>
@@ -72,6 +74,7 @@ const AdminDashboard = () => {
         <Table>
           <TableHead>
             <TableRow>
+              <TableCell>Issue Type</TableCell>
               <TableCell>Description</TableCell>
               <TableCell>Location</TableCell>
               <TableCell>Photo</TableCell>
@@ -81,6 +84,7 @@ const AdminDashboard = () => {
           <TableBody>
             {reports.map((report) => (
               <TableRow key={report._id}>
+                <TableCell>{report.issueType}</TableCell>
                 <TableCell>{report.description}</TableCell>
                  <TableCell>
                   <Button

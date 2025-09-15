@@ -1,9 +1,12 @@
 // --- Mobile Report Submission Form Component ---
 import React, { useState } from 'react';
 import axios from 'axios';
-import { Button, TextField, Container, Typography, Paper, Alert } from '@mui/material';
+import { 
+  Button,TextField, Container, Typography, Paper, Alert, FormControl, InputLabel, Select,  MenuItem 
+} from '@mui/material';
 
 const ReportForm = ({ username, onSubmissionSuccess }) => {
+  const [issueType, setIssueType] = useState(''); // New state for issue type
   const [description, setDescription] = useState('');
   const [photo, setPhoto] = useState(null);
   const [location, setLocation] = useState({ lat: null, lng: null });
@@ -30,12 +33,13 @@ const ReportForm = ({ username, onSubmissionSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!description || !photo || !location.lat || !location.lng) {
-      setStatus('Please fill all fields and get your location.');
+    if (!issueType || !description || !photo || !location.lat || !location.lng) {
+      setStatus('Please select an issue type, fill all fields, and get your location.');
       return;
     }
     setStatus('Submitting...');
     const formData = new FormData();
+    formData.append('issueType', issueType); // Append the new issue type
     formData.append('description', description);
     formData.append('photo', photo);
     formData.append('latitude', location.lat);
@@ -45,6 +49,7 @@ const ReportForm = ({ username, onSubmissionSuccess }) => {
     try {
       await axios.post('http://localhost:5000/api/reports', formData);
       setStatus('Report submitted successfully! Thank you.');
+      setIssueType(''); // Reset the issue type state
       setDescription('');
       setPhoto(null);
       setLocation({ lat: null, lng: null });
@@ -61,6 +66,20 @@ const ReportForm = ({ username, onSubmissionSuccess }) => {
     <Container component={Paper} elevation={3} sx={{ padding: '20px', marginTop: '20px' }}>
       <Typography variant="h4" gutterBottom>Submit a New Report</Typography>
       <form onSubmit={handleSubmit}>
+        <FormControl fullWidth margin="normal" required>
+          <InputLabel>Issue Type</InputLabel>
+          <Select
+            value={issueType}
+            label="Issue Type"
+            onChange={(e) => setIssueType(e.target.value)}
+          >
+            <MenuItem value="Pothole">Pothole</MenuItem>
+            <MenuItem value="Streetlight Out">Streetlight Out</MenuItem>
+            <MenuItem value="Streetlight Out">Dustbin Overflow</MenuItem>
+            <MenuItem value="Streetlight Out">River Clean</MenuItem>
+            <MenuItem value="Others">Others</MenuItem>
+          </Select>
+        </FormControl>
         <TextField
           label="Describe the issue"
           multiline

@@ -2,11 +2,13 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { Button, Typography } from '@mui/material';
-
+import backgroundImage from './bg.jpg';
+import './App.css';
+import logoImage from './favicon.png'
 // Import all your components
 import AdminDashboard from './components/AdminDashboard';
 import AdminLoginScreen from './components/AdminLoginScreen';
-import GuestInterface from './components/GuestInterface';
+
 // import MapController from './components/MapController'; // Not directly used here, but imported in AdminDashboard
 // import ReportForm from './components/ReportForm'; // Not directly used here, but imported in UserDashboard/Guest
 import UserDashboard from './components/UserDashboard';
@@ -31,38 +33,45 @@ function App() {
 
   return (
     <Router>
-      <nav style={{ padding: '10px', background: '#f0f0f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{display: 'flex', gap: '15px'}}>
-          <Link to="/">Home</Link>
-          {adminLoggedIn && <Link to="/admin">Admin Dashboard</Link>} {/* Only show if admin is logged in */}
+      <nav style={{ padding: '10px', background: "purple", display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <Link to="/">
+      <img
+        src={logoImage}
+        alt="Sehar Safai Logo"
+        style={{ height: '20px', width: 'auto', display: 'flex' }} // Adjust the size as needed
+      />
+    </Link>
+          <Link to="/" className="nav-link">Sehar Safai</Link>
+          {adminLoggedIn && <Link to="/admin" className="nav-link">Admin Dashboard</Link>} {/* Only show if admin is logged in */}
         </div>
         {username || adminLoggedIn ? (
           <div>
             <span style={{ marginRight: '10px', fontWeight: 'bold' }}>
               Logged in as: {username ? username : 'Admin'}
             </span>
-            <Button onClick={handleLogout} variant="outlined" size="small">Logout</Button>
+            <Button onClick={handleLogout} variant="outlined" size="small" style={{color:"white"}}>Logout</Button>
           </div>
         ) : (
-          <div style={{display: 'flex', gap: '15px'}}>
-            <Link to="/user-login">User Login</Link>
-            <Link to="/guest">Submit as Guest</Link>
-            <Link to="/admin-login">Admin Login</Link>
+          <div style={{ display: 'flex', gap: '15px', color: 'white' }}>
+            <Link to="/user-login" className="nav-link">User Login</Link>
+
+            <Link to="/admin-login" className="nav-link">Admin Login</Link>
           </div>
         )}
       </nav>
-      <div style={{ padding: '20px' }}>
+     
         <Routes>
           <Route path="/" element={
-            <div style={{textAlign: 'center', marginTop: '50px'}}>
-              <Typography variant="h3">Welcome to City Reporter</Typography>
-              <Typography variant="h6" sx={{mt: 2}}>Please login or submit a complaint as a guest.</Typography>
+            <div  style={{ textAlign: 'center',background:"green"}}>
+              <Typography variant="h3" style={{ color: 'yellow',}} className='desc'>Sehar Safai Aapke Dwar</Typography>
+              <Typography variant="h5" sx={{ mt: 2, color: "yellow" }}><Link to="/user-login" className="nav-link">Please login to complaint your report.</Link></Typography>
             </div>
           } />
           <Route path="/user-login" element={<UserLoginScreen onLogin={handleUserLogin} />} />
-          <Route path="/guest" element={<GuestInterface />} />
+
           <Route path="/admin-login" element={<AdminLoginScreen onLogin={handleAdminLogin} />} />
-          
+
           {/* Protected Routes */}
           <Route path="/dashboard" element={
             username ? <UserDashboard username={username} /> : <Navigate to="/user-login" replace />
@@ -71,6 +80,14 @@ function App() {
             adminLoggedIn ? <AdminDashboard /> : <Navigate to="/admin-login" replace />
           } />
         </Routes>
+         <div style={{
+       
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: '',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'bottom',
+        minHeight: '100vh' // Ensures the background covers the full screen height
+      }}>
       </div>
     </Router>
   );
